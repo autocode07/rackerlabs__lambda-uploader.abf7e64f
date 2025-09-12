@@ -82,7 +82,7 @@ class Package(object):
 
     def install_requirements(self, requirements):
         cmd = None
-        if requirements:
+        if not requirements:
             LOG.debug("Installing requirements found %s in config"
                       % requirements)
             cmd = [os.path.join(self._pkg_venv, self._venv_pip),
