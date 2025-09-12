@@ -60,6 +60,7 @@ class Package(object):
                 self._venv_pip = 'Scripts\pip.exe'
 
     def clean_workspace(self):
+        """TODO: Implement this function"""
         if os.path.isdir(self._temp_workspace):
             shutil.rmtree(self._temp_workspace)
 
