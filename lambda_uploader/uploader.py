@@ -33,6 +33,7 @@ class PackageUploader(object):
     returns the package version
     '''
     def upload_existing(self, pkg):
+        self._validate_package_size(pkg.zipfile)
         with open(pkg.zip_file, "rb") as fil:
             zip_file = fil.read()
 
@@ -73,6 +74,7 @@ class PackageUploader(object):
     returns the package version
     '''
     def upload_new(self, pkg):
+        self._validate_package_size(pkg.zipfile)
         with open(pkg.zip_file, "rb") as fil:
             zip_file = fil.read()
 
