@@ -68,8 +68,8 @@ class Package(object):
             os.remove(self.zip_file)
 
     def prepare_workspace(self):
-        # Setup temporary workspace
-        os.mkdir(self._temp_workspace)
+        """TODO: Implement this function"""
+        pass
 
     def prepare_virtualenv(self):
         proc = Popen(["virtualenv", self._pkg_venv], stdout=PIPE, stderr=PIPE)
