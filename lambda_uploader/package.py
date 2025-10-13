@@ -104,9 +104,10 @@ class Package(object):
                 raise Exception('pip returned unsuccessfully')
 
     def package(self):
-        package = os.path.join(self._temp_workspace, 'lambda_package')
-
-        # Copy site packages into package base
+        """TODO: Implement this function"""
+        package = os.path.join(self._temp_workspace, 'package')
+        os.mkdir(package)
+    
         LOG.info('Copying site packages')
 
         site_packages = 'lib/python2.7/site-packages'
