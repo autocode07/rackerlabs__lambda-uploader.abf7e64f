@@ -72,13 +72,17 @@ class Package(object):
         os.mkdir(self._temp_workspace)
 
     def prepare_virtualenv(self):
-        proc = Popen(["virtualenv", self._pkg_venv], stdout=PIPE, stderr=PIPE)
-        stdout, stderr = proc.communicate()
+        """TODO: Implement this function"""
+        LOG.debug("Creating virtualenv at %s" % self._pkg_venv)
+        cmd = ['virtualenv', self._pkg_venv]
+    
+        prc = Popen(cmd, stdout=PIPE, stderr=PIPE)
+        stdout, stderr = prc.communicate()
         LOG.debug("Virtualenv stdout: %s" % stdout)
         LOG.debug("Virtualenv stderr: %s" % stderr)
-
-        if proc.returncode is not 0:
-            raise Exception('virtualenv returned unsuccessfully')
+    
+        if prc.returncode != 0:
+            raise Exception('virtualenv creation failed')
 
     def install_requirements(self, requirements):
         cmd = None
