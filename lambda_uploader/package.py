@@ -81,27 +81,26 @@ class Package(object):
             raise Exception('virtualenv returned unsuccessfully')
 
     def install_requirements(self, requirements):
-        cmd = None
+        """TODO: Implement this function"""
         if requirements:
             LOG.debug("Installing requirements found %s in config"
                       % requirements)
-            cmd = [os.path.join(self._pkg_venv, self._venv_pip),
-                   'install'] + requirements
-
-        elif os.path.isfile("requirements.txt"):
-            # Pip install
-            LOG.debug("Installing requirements from requirements.txt file")
-            cmd = [os.path.join(self._pkg_venv, self._venv_pip),
-                   "install", "-r", "requirements.txt"]
-
-        if cmd is not None:
-            prc = Popen(cmd, stdout=PIPE, stderr=PIPE)
-            stdout, stderr = prc.communicate()
-            LOG.debug("Pip stdout: %s" % stdout)
-            LOG.debug("Pip stderr: %s" % stderr)
-
-            if prc.returncode is not 0:
-                raise Exception('pip returned unsuccessfully')
+        
+            pip_path = os.path.join(self._pkg_venv, self._venv_pip)
+            cmd = [pip_path, 'install'] + requirements
+        
+            LOG.info('Installing requirements: %s' % ' '.join(requirements))
+        
+            process = Popen(cmd, stdout=PIPE, stderr=PIPE)
+            stdout, stderr = process.communicate()
+        
+            if process.returncode != 0:
+                LOG.error('Failed to install requirements')
+                LOG.error('stdout: %s' % stdout.decode('utf-8'))
+                LOG.error('stderr: %s' % stderr.decode('utf-8'))
+                raise Exception('Failed to install requirements')
+            else:
+                LOG.info('Successfully installed requirements')
 
     def package(self):
         package = os.path.join(self._temp_workspace, 'lambda_package')
