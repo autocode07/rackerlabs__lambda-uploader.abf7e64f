@@ -88,20 +88,11 @@ class Package(object):
             cmd = [os.path.join(self._pkg_venv, self._venv_pip),
                    'install'] + requirements
 
-        elif os.path.isfile("requirements.txt"):
-            # Pip install
-            LOG.debug("Installing requirements from requirements.txt file")
-            cmd = [os.path.join(self._pkg_venv, self._venv_pip),
-                   "install", "-r", "requirements.txt"]
-
         if cmd is not None:
             prc = Popen(cmd, stdout=PIPE, stderr=PIPE)
             stdout, stderr = prc.communicate()
             LOG.debug("Pip stdout: %s" % stdout)
             LOG.debug("Pip stderr: %s" % stderr)
-
-            if prc.returncode is not 0:
-                raise Exception('pip returned unsuccessfully')
 
     def package(self):
         package = os.path.join(self._temp_workspace, 'lambda_package')
