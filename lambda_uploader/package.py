@@ -44,7 +44,7 @@ def build_package(path, requirements, virtualenv=None):
     return pkg
 
 
-class Package(object):
+class Package():
     def __init__(self, path, virtualenv=None):
         self._path = path
         self._temp_workspace = os.path.join(path,
