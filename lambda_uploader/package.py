@@ -103,28 +103,6 @@ class Package(object):
             if prc.returncode is not 0:
                 raise Exception('pip returned unsuccessfully')
 
-    def package(self):
-        package = os.path.join(self._temp_workspace, 'lambda_package')
-
-        # Copy site packages into package base
-        LOG.info('Copying site packages')
-
-        site_packages = 'lib/python2.7/site-packages'
-        lib64_site_packages = 'lib64/python2.7/site-packages'
-        if sys.platform == 'win32' or sys.platform == 'cygwin':
-            lib64_site_packages = 'lib64\\site-packages'
-            site_packages = 'lib\\site-packages'
-
-        utils.copy_tree(os.path.join(self._pkg_venv, site_packages),
-                        package)
-        lib64_path = os.path.join(self._pkg_venv, lib64_site_packages)
-        if not os.path.islink(lib64_path):
-            LOG.info('Copying lib64 site packages')
-            utils.copy_tree(lib64_path, package)
-
-        utils.copy_tree(self._path, package, ignore=[TEMP_WORKSPACE_NAME])
-        self._create_zip(package)
-
     def _create_zip(self, src):
         zfile = os.path.join(self._path, ZIPFILE_NAME)
         LOG.info('Creating zipfile')
