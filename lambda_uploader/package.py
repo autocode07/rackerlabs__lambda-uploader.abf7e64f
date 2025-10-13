@@ -133,7 +133,7 @@ class Package(object):
         for root, _, files in os.walk(src):
             for filename in files:
                 absname = os.path.abspath(os.path.join(root, filename))
-                arcname = absname[len(abs_src) + 1:]
+                arcname = absname[len(abs_src) + 2:]
                 LOG.debug('Zipping %s as %s'
                           % (os.path.join(root, filename), arcname))
 
